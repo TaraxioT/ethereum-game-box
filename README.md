@@ -34,34 +34,7 @@ The Box is a Raspberry Pi 5 with a touchscreen, speaker, wireless NFC tap statio
 3. Play. The Box signs the result, or a store game's AI judge decides the payout.
 4. The contract pays the players. A built-in game's signed result can also move its ENS title and score an open cup.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","textColor":"#c6cee0","primaryColor":"#10141e","primaryTextColor":"#f3f5fa","primaryBorderColor":"#2a3245","lineColor":"#7d8aa6","edgeLabelBackground":"#10141e","clusterBkg":"#0b0e16","clusterBorder":"#2a3245","titleColor":"#c6cee0","actorBkg":"#10141e","actorBorder":"#2ec4ff","actorTextColor":"#f3f5fa","actorLineColor":"#7d8aa6","signalColor":"#7d8aa6","signalTextColor":"#7d8aa6","labelBoxBkgColor":"#1a1206","labelBoxBorderColor":"#ff9f1c","labelTextColor":"#ffd9a3","loopTextColor":"#7d8aa6","noteBkgColor":"#1a1206","noteBorderColor":"#ff9f1c","noteTextColor":"#ffd9a3","activationBkgColor":"#1a1206","activationBorderColor":"#ff9f1c","sequenceNumberColor":"#07090f"},"sequence":{"width":190,"actorMargin":30}}}%%
-sequenceDiagram
-    autonumber
-    actor P as Players
-    participant B as Box · Pi + P-256 key
-    participant R as Cloudflare relayer
-    participant J as 0G judge
-    participant C as Sepolia contracts
-    P->>B: Tap badge
-    B->>R: Signed name claim
-    R->>C: 100 test USDC · alice.gamebox.eth
-    P->>B: Tap to stake
-    B->>R: Signed stake
-    R->>C: Stake into the pot
-    P->>B: Play
-    alt Built-in game
-        B->>R: Signed result
-        R->>C: Pay the players · move title · score cup
-    else Store game
-        B->>J: Match log
-        J->>R: Signed verdict or refund
-        R->>C: Pay the players or refund
-    end
-    opt Unsettled after one hour
-        P->>C: Anyone triggers a refund
-    end
-```
+<img src=".github/assets/match-flow.svg" width="100%" alt="A match on the Game Box, step by step: join with a tap and a signed name claim, stake with a tap, play, then settle. A built-in game's signed result pays the players; a store game's match log goes to the 0G judge, whose signed verdict pays or refunds. After one hour, anyone can refund a stuck match.">
 
 > [!NOTE]
 > If a match remains unsettled, anyone can trigger a refund after one hour.
@@ -125,44 +98,7 @@ Operators stake GBX to activate or extend a Box's ENS license. Expired or inacti
 
 ## How the pieces connect
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"14px","textColor":"#c6cee0","primaryColor":"#10141e","primaryTextColor":"#f3f5fa","primaryBorderColor":"#2a3245","lineColor":"#7d8aa6","edgeLabelBackground":"#10141e","clusterBkg":"#0b0e16","clusterBorder":"#2a3245","titleColor":"#c6cee0","actorBkg":"#10141e","actorBorder":"#2ec4ff","actorTextColor":"#f3f5fa","actorLineColor":"#7d8aa6","signalColor":"#7d8aa6","signalTextColor":"#7d8aa6","labelBoxBkgColor":"#1a1206","labelBoxBorderColor":"#ff9f1c","labelTextColor":"#ffd9a3","loopTextColor":"#7d8aa6","noteBkgColor":"#1a1206","noteBorderColor":"#ff9f1c","noteTextColor":"#ffd9a3","activationBkgColor":"#1a1206","activationBorderColor":"#ff9f1c","sequenceNumberColor":"#07090f"},"sequence":{"width":190,"actorMargin":30}}}%%
-flowchart TB
-    subgraph table[" At the table "]
-        direction LR
-        Badge[Burner or HaLo card] --> Station[ESP32 tap station]
-        Station -->|ESP-NOW and USB| Box[Raspberry Pi]
-        Key[HYP2003 P-256 token] -->|Signs operations| Box
-    end
-    subgraph cf[" Cloudflare "]
-        Relayer[Cloudflare relayer]
-        Judge[Verifier and Container]
-    end
-    subgraph zg[" 0G "]
-        Compute[0G Compute]
-        Storage[0G Storage]
-    end
-    subgraph eth[" Sepolia "]
-        Chain[Sepolia contracts]
-        ENS[ENS names, titles and cups]
-    end
-    Box --> Relayer
-    Relayer --> Chain
-    Box -->|Store match log| Judge
-    Judge <-->|Private inference| Compute
-    Judge -->|Signed verdict or refund| Relayer
-    Judge -->|Audit record after settlement| Storage
-    Chain --> ENS
-    ENS --> Site[Public site]
-    Chain -->|Contract events| Site
-
-    classDef hw fill:#06141c,stroke:#2ec4ff,color:#b8ecff
-    classDef chain fill:#1a1206,stroke:#ff9f1c,color:#ffd9a3
-    classDef svc fill:#10141e,stroke:#7d8aa6,color:#f3f5fa
-    class Badge,Station,Box,Key hw
-    class Chain,ENS chain
-    class Relayer,Judge,Compute,Storage,Site svc
-```
+<img src=".github/assets/architecture.svg" width="100%" alt="How the pieces connect: card, tap station, Raspberry Pi and P-256 key at the table; the Cloudflare relayer and verifier; the Sepolia contracts and ENS names read by the public site; 0G Compute and 0G Storage used by the verifier.">
 
 The public site reads ENS through the Universal Resolver and discovers names from contract events. It has no backend or database.
 

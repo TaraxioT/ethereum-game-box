@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 792" role="img" aria-label="A match on the Game Box. Join: a badge tap becomes a signed name claim, and the relayer gives 100 test USDC and a name on Sepolia. Stake: a tap becomes a signed stake in the pot. Play. A built-in game's signed result pays the players, moves the title and scores the cup; a store game's match log goes to the 0G judge, whose signed verdict pays the players or refunds them. After one hour, anyone can refund a stuck match.">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1c2333"/>
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .msg { opacity: 0; }
+    .msg path { stroke-dasharray: 1000; }
+    .m0 { animation: m0 16.0s linear infinite; }
+    .m0 path { animation: d0 16.0s ease-out infinite; }
+    @keyframes m0 { 0%, 3.75% { opacity: 0; } 3.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d0 { 0%, 3.75% { stroke-dashoffset: 1000; } 6.88%, 100% { stroke-dashoffset: 0; } }
+    .m1 { animation: m1 16.0s linear infinite; }
+    .m1 path { animation: d1 16.0s ease-out infinite; }
+    @keyframes m1 { 0%, 8.75% { opacity: 0; } 8.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d1 { 0%, 8.75% { stroke-dashoffset: 1000; } 11.88%, 100% { stroke-dashoffset: 0; } }
+    .m2 { animation: m2 16.0s linear infinite; }
+    .m2 path { animation: d2 16.0s ease-out infinite; }
+    @keyframes m2 { 0%, 13.75% { opacity: 0; } 13.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d2 { 0%, 13.75% { stroke-dashoffset: 1000; } 16.88%, 100% { stroke-dashoffset: 0; } }
+    .m3 { animation: m3 16.0s linear infinite; }
+    .m3 path { animation: d3 16.0s ease-out infinite; }
+    @keyframes m3 { 0%, 18.75% { opacity: 0; } 18.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d3 { 0%, 18.75% { stroke-dashoffset: 1000; } 21.88%, 100% { stroke-dashoffset: 0; } }
+    .m4 { animation: m4 16.0s linear infinite; }
+    .m4 path { animation: d4 16.0s ease-out infinite; }
+    @keyframes m4 { 0%, 23.75% { opacity: 0; } 23.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d4 { 0%, 23.75% { stroke-dashoffset: 1000; } 26.88%, 100% { stroke-dashoffset: 0; } }
+    .m5 { animation: m5 16.0s linear infinite; }
+    .m5 path { animation: d5 16.0s ease-out infinite; }
+    @keyframes m5 { 0%, 28.75% { opacity: 0; } 28.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d5 { 0%, 28.75% { stroke-dashoffset: 1000; } 31.87%, 100% { stroke-dashoffset: 0; } }
+    .m6 { animation: m6 16.0s linear infinite; }
+    .m6 path { animation: d6 16.0s ease-out infinite; }
+    @keyframes m6 { 0%, 33.75% { opacity: 0; } 33.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d6 { 0%, 33.75% { stroke-dashoffset: 1000; } 36.88%, 100% { stroke-dashoffset: 0; } }
+    .m7 { animation: m7 16.0s linear infinite; }
+    .m7 path { animation: d7 16.0s ease-out infinite; }
+    @keyframes m7 { 0%, 38.75% { opacity: 0; } 38.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d7 { 0%, 38.75% { stroke-dashoffset: 1000; } 41.88%, 100% { stroke-dashoffset: 0; } }
+    .m8 { animation: m8 16.0s linear infinite; }
+    .m8 path { animation: d8 16.0s ease-out infinite; }
+    @keyframes m8 { 0%, 43.75% { opacity: 0; } 43.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d8 { 0%, 43.75% { stroke-dashoffset: 1000; } 46.88%, 100% { stroke-dashoffset: 0; } }
+    .m9 { animation: m9 16.0s linear infinite; }
+    .m9 path { animation: d9 16.0s ease-out infinite; }
+    @keyframes m9 { 0%, 48.75% { opacity: 0; } 48.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d9 { 0%, 48.75% { stroke-dashoffset: 1000; } 51.88%, 100% { stroke-dashoffset: 0; } }
+    .m10 { animation: m10 16.0s linear infinite; }
+    .m10 path { animation: d10 16.0s ease-out infinite; }
+    @keyframes m10 { 0%, 53.75% { opacity: 0; } 53.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d10 { 0%, 53.75% { stroke-dashoffset: 1000; } 56.88%, 100% { stroke-dashoffset: 0; } }
+    .m11 { animation: m11 16.0s linear infinite; }
+    .m11 path { animation: d11 16.0s ease-out infinite; }
+    @keyframes m11 { 0%, 58.75% { opacity: 0; } 58.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d11 { 0%, 58.75% { stroke-dashoffset: 1000; } 61.88%, 100% { stroke-dashoffset: 0; } }
+    .m12 { animation: m12 16.0s linear infinite; }
+    .m12 path { animation: d12 16.0s ease-out infinite; }
+    @keyframes m12 { 0%, 63.75% { opacity: 0; } 63.95%, 90.0% { opacity: 1; } 96.0%, 100% { opacity: 0; } }
+    @keyframes d12 { 0%, 63.75% { stroke-dashoffset: 1000; } 66.88%, 100% { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .msg { opacity: 1; animation: none !important; }
+      .msg path { stroke-dashoffset: 0 !important; animation: none !important; }
+    }
+  </style>
+  <rect width="1280" height="792" rx="24" fill="#07090f"/>
+  <rect width="1280" height="792" rx="24" fill="url(#dots)"/>
+  <rect x="1" y="1" width="1278" height="790" rx="23" fill="none" stroke="#1c2333"/>
+  <line x1="300" y1="96" x2="300" y2="762" stroke="#2a3245" stroke-dasharray="2 6"/>
+  <rect x="222" y="44" width="156" height="40" rx="20" fill="#10141e" stroke="#f3f5fa" stroke-opacity=".6"/>
+  <text x="300" y="70" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Players</text>
+  <line x1="520" y1="96" x2="520" y2="762" stroke="#2a3245" stroke-dasharray="2 6"/>
+  <rect x="442" y="44" width="156" height="40" rx="20" fill="#10141e" stroke="#2ec4ff" stroke-opacity=".6"/>
+  <text x="520" y="70" class="sans" font-size="18" font-weight="600" fill="#2ec4ff" text-anchor="middle">Box</text>
+  <line x1="740" y1="96" x2="740" y2="762" stroke="#2a3245" stroke-dasharray="2 6"/>
+  <rect x="662" y="44" width="156" height="40" rx="20" fill="#10141e" stroke="#7d8aa6" stroke-opacity=".6"/>
+  <text x="740" y="70" class="sans" font-size="18" font-weight="600" fill="#7d8aa6" text-anchor="middle">Relayer</text>
+  <line x1="960" y1="96" x2="960" y2="762" stroke="#2a3245" stroke-dasharray="2 6"/>
+  <rect x="882" y="44" width="156" height="40" rx="20" fill="#10141e" stroke="#7ee2a8" stroke-opacity=".6"/>
+  <text x="960" y="70" class="sans" font-size="18" font-weight="600" fill="#7ee2a8" text-anchor="middle">0G judge</text>
+  <line x1="1180" y1="96" x2="1180" y2="762" stroke="#2a3245" stroke-dasharray="2 6"/>
+  <rect x="1102" y="44" width="156" height="40" rx="20" fill="#10141e" stroke="#ff9f1c" stroke-opacity=".6"/>
+  <text x="1180" y="70" class="sans" font-size="18" font-weight="600" fill="#ff9f1c" text-anchor="middle">Sepolia</text>
+  <text x="48" y="144" class="sans" font-size="18" fill="#7d8aa6">Join</text>
+  <text x="48" y="286" class="sans" font-size="18" fill="#7d8aa6">Stake</text>
+  <text x="48" y="428" class="sans" font-size="18" fill="#7d8aa6">Play</text>
+  <rect x="200" y="464" width="1050" height="76" rx="10" fill="#2ec4ff" fill-opacity=".05" stroke="#2ec4ff" stroke-opacity=".25" stroke-dasharray="4 5"/>
+  <text x="48" y="490" class="sans" font-size="18" fill="#c6cee0">Built-in game</text>
+  <rect x="200" y="566" width="1050" height="116" rx="10" fill="#7ee2a8" fill-opacity=".05" stroke="#7ee2a8" stroke-opacity=".25" stroke-dasharray="4 5"/>
+  <text x="48" y="592" class="sans" font-size="18" fill="#c6cee0">Store game</text>
+  <text x="48" y="734" class="sans" font-size="18" fill="#7d8aa6">Stuck</text>
+  <text x="48" y="559.0" class="sans" font-size="15" fill="#7d8aa6" font-style="italic">or</text>
+  <g class="msg m0">
+    <circle cx="300" cy="148" r="4" fill="#2ec4ff"/>
+    <path d="M306 148 H510" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M510 148 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="410.0" y="139" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Tap badge</text>
+  </g>
+  <g class="msg m1">
+    <circle cx="520" cy="188" r="4" fill="#2ec4ff"/>
+    <path d="M526 188 H730" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M730 188 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="630.0" y="179" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Signed name claim</text>
+  </g>
+  <g class="msg m2">
+    <circle cx="740" cy="228" r="4" fill="#ff9f1c"/>
+    <path d="M746 228 H1170" stroke="#ff9f1c" stroke-width="2.5" fill="none"/>
+    <path d="M1170 228 l-12 -7 v14 z" fill="#ff9f1c" stroke="none" style="stroke-dasharray: none"/>
+    <text x="960.0" y="219" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">100 test USDC and alice.gamebox.eth</text>
+  </g>
+  <g class="msg m3">
+    <circle cx="300" cy="290" r="4" fill="#2ec4ff"/>
+    <path d="M306 290 H510" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M510 290 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="410.0" y="281" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Tap to stake</text>
+  </g>
+  <g class="msg m4">
+    <circle cx="520" cy="330" r="4" fill="#2ec4ff"/>
+    <path d="M526 330 H730" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M730 330 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="630.0" y="321" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Signed stake</text>
+  </g>
+  <g class="msg m5">
+    <circle cx="740" cy="370" r="4" fill="#ff9f1c"/>
+    <path d="M746 370 H1170" stroke="#ff9f1c" stroke-width="2.5" fill="none"/>
+    <path d="M1170 370 l-12 -7 v14 z" fill="#ff9f1c" stroke="none" style="stroke-dasharray: none"/>
+    <text x="960.0" y="361" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Stake into the pot</text>
+  </g>
+  <g class="msg m6">
+    <circle cx="300" cy="432" r="4" fill="#2ec4ff"/>
+    <path d="M306 432 H510" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M510 432 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="410.0" y="423" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Play</text>
+  </g>
+  <g class="msg m7">
+    <circle cx="520" cy="494" r="4" fill="#2ec4ff"/>
+    <path d="M526 494 H730" stroke="#2ec4ff" stroke-width="2.5" fill="none"/>
+    <path d="M730 494 l-12 -7 v14 z" fill="#2ec4ff" stroke="none" style="stroke-dasharray: none"/>
+    <text x="630.0" y="485" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Signed result</text>
+  </g>
+  <g class="msg m8">
+    <circle cx="740" cy="534" r="4" fill="#ff9f1c"/>
+    <path d="M746 534 H1170" stroke="#ff9f1c" stroke-width="2.5" fill="none"/>
+    <path d="M1170 534 l-12 -7 v14 z" fill="#ff9f1c" stroke="none" style="stroke-dasharray: none"/>
+    <text x="960.0" y="525" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Pay, move the title, score the cup</text>
+  </g>
+  <g class="msg m9">
+    <circle cx="520" cy="596" r="4" fill="#7ee2a8"/>
+    <path d="M526 596 H950" stroke="#7ee2a8" stroke-width="2.5" fill="none"/>
+    <path d="M950 596 l-12 -7 v14 z" fill="#7ee2a8" stroke="none" style="stroke-dasharray: none"/>
+    <text x="740.0" y="587" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Match log</text>
+  </g>
+  <g class="msg m10">
+    <circle cx="960" cy="636" r="4" fill="#7ee2a8"/>
+    <path d="M954 636 H750" stroke="#7ee2a8" stroke-width="2.5" fill="none"/>
+    <path d="M750 636 l12 -7 v14 z" fill="#7ee2a8" stroke="none" style="stroke-dasharray: none"/>
+    <text x="850.0" y="627" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Signed verdict or refund</text>
+  </g>
+  <g class="msg m11">
+    <circle cx="740" cy="676" r="4" fill="#ff9f1c"/>
+    <path d="M746 676 H1170" stroke="#ff9f1c" stroke-width="2.5" fill="none"/>
+    <path d="M1170 676 l-12 -7 v14 z" fill="#ff9f1c" stroke="none" style="stroke-dasharray: none"/>
+    <text x="960.0" y="667" class="sans" font-size="17" fill="#f3f5fa" text-anchor="middle">Pay the players or refund</text>
+  </g>
+  <g class="msg m12">
+    <circle cx="300" cy="738" r="4" fill="#7d8aa6"/>
+    <path d="M306 738 H1170" stroke="#7d8aa6" stroke-width="2.5" fill="none"/>
+    <path d="M1170 738 l-12 -7 v14 z" fill="#7d8aa6" stroke="none" style="stroke-dasharray: none"/>
+    <text x="740.0" y="729" class="sans" font-size="17" fill="#c6cee0" text-anchor="middle">After one hour, anyone can trigger a refund</text>
+  </g>
+</svg>

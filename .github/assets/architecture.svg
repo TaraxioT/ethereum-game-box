@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="How the pieces connect. At the table, a Burner or HaLo card taps an ESP32 station, which reaches the Raspberry Pi over ESP-NOW and USB; the HYP2003 P-256 key signs for the Pi. The Pi sends signed requests to the Cloudflare relayer, which pays the gas for the Sepolia contracts; the contracts write ENS names, titles and cups, and the public site reads them and the contracts' events. Store match logs go to the verifier, which uses 0G Compute for private inference, sends its verdict or refund through the relayer, and stores an audit record on 0G Storage.">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1c2333"/>
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      .pkt { display: none; }
+    }
+  </style>
+  <rect width="1280" height="640" rx="24" fill="#07090f"/>
+  <rect width="1280" height="640" rx="24" fill="url(#dots)"/>
+  <rect x="1" y="1" width="1278" height="638" rx="23" fill="none" stroke="#1c2333"/>
+  <rect x="28" y="60" width="304" height="524" rx="16" fill="#2ec4ff" fill-opacity=".03" stroke="#2ec4ff" stroke-opacity=".22"/>
+  <text x="48" y="90" class="sans" font-size="16" fill="#2ec4ff" fill-opacity=".85">At the table</text>
+  <rect x="472" y="60" width="280" height="524" rx="16" fill="#7d8aa6" fill-opacity=".03" stroke="#7d8aa6" stroke-opacity=".22"/>
+  <text x="492" y="90" class="sans" font-size="16" fill="#7d8aa6" fill-opacity=".85">Cloudflare</text>
+  <rect x="852" y="60" width="240" height="244" rx="16" fill="#ff9f1c" fill-opacity=".03" stroke="#ff9f1c" stroke-opacity=".22"/>
+  <text x="872" y="90" class="sans" font-size="16" fill="#ff9f1c" fill-opacity=".85">Sepolia</text>
+  <rect x="852" y="340" width="240" height="244" rx="16" fill="#7ee2a8" fill-opacity=".03" stroke="#7ee2a8" stroke-opacity=".22"/>
+  <text x="872" y="370" class="sans" font-size="16" fill="#7ee2a8" fill-opacity=".85">0G</text>
+  <path id="e1" d="M180 164 V224" fill="none" stroke="#2ec4ff" stroke-opacity=".45" stroke-width="2"/>
+  <text x="192" y="200" class="sans" font-size="16" fill="#c6cee0" text-anchor="start">tap</text>
+  <circle class="pkt" r="6" fill="#2ec4ff" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.000;0.070;1" calcMode="linear"><mpath href="#e1"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.000;0.005;0.070;0.075;1"/>
+  </circle>
+  <path id="e2" d="M180 284 V344" fill="none" stroke="#2ec4ff" stroke-opacity=".45" stroke-width="2"/>
+  <text x="192" y="320" class="sans" font-size="16" fill="#c6cee0" text-anchor="start">ESP-NOW and USB</text>
+  <circle class="pkt" r="6" fill="#2ec4ff" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.070;0.140;1" calcMode="linear"><mpath href="#e2"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.070;0.075;0.140;0.145;1"/>
+  </circle>
+  <path id="e3" d="M180 504 V404" fill="none" stroke="#2ec4ff" stroke-opacity=".45" stroke-width="2"/>
+  <text x="192" y="460" class="sans" font-size="16" fill="#c6cee0" text-anchor="start">signs</text>
+  <circle class="pkt" r="6" fill="#2ec4ff" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.140;0.200;1" calcMode="linear"><mpath href="#e3"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.140;0.145;0.200;0.205;1"/>
+  </circle>
+  <path id="e4" d="M316 374 H336 Q348 374 348 362 V206 Q348 194 360 194 H488" fill="none" stroke="#2ec4ff" stroke-opacity=".45" stroke-width="2"/>
+  <text x="418" y="184" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">signed request</text>
+  <circle class="pkt" r="6" fill="#2ec4ff" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.200;0.300;1" calcMode="linear"><mpath href="#e4"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.200;0.205;0.300;0.305;1"/>
+  </circle>
+  <path id="e5" d="M736 194 H824 Q836 194 836 182 V146 Q836 134 848 134 H866" fill="none" stroke="#ff9f1c" stroke-opacity=".45" stroke-width="2"/>
+  <text x="788" y="184" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">pays the gas</text>
+  <circle class="pkt" r="6" fill="#ff9f1c" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.300;0.380;1" calcMode="linear"><mpath href="#e5"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.300;0.305;0.380;0.385;1"/>
+  </circle>
+  <path id="e6" d="M972 164 V224" fill="none" stroke="#ff9f1c" stroke-opacity=".45" stroke-width="2"/>
+  <circle class="pkt" r="6" fill="#ff9f1c" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.380;0.440;1" calcMode="linear"><mpath href="#e6"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.380;0.385;0.440;0.445;1"/>
+  </circle>
+  <path id="e7" d="M1078 254 H1168 Q1180 254 1180 242 V224" fill="none" stroke="#f3f5fa" stroke-opacity=".45" stroke-width="2"/>
+  <circle class="pkt" r="6" fill="#f3f5fa" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.440;0.500;1" calcMode="linear"><mpath href="#e7"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.445;0.500;0.505;1"/>
+  </circle>
+  <path id="e8" d="M1078 134 H1168 Q1180 134 1180 146 V164" fill="none" stroke="#f3f5fa" stroke-opacity=".45" stroke-width="2"/>
+  <text x="1124" y="124" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">events</text>
+  <circle class="pkt" r="6" fill="#f3f5fa" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.440;0.500;1" calcMode="linear"><mpath href="#e8"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.440;0.445;0.500;0.505;1"/>
+  </circle>
+  <path id="e9" d="M316 374 H336 Q348 374 348 386 V422 Q348 434 360 434 H488" fill="none" stroke="#7ee2a8" stroke-opacity=".45" stroke-width="2"/>
+  <text x="418" y="424" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">store match log</text>
+  <circle class="pkt" r="6" fill="#7ee2a8" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.540;0.620;1" calcMode="linear"><mpath href="#e9"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.540;0.545;0.620;0.625;1"/>
+  </circle>
+  <path id="e10" d="M736 424 H866" fill="none" stroke="#7ee2a8" stroke-opacity=".45" stroke-width="2"/>
+  <circle class="pkt" r="6" fill="#7ee2a8" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.620;0.680;1" calcMode="linear"><mpath href="#e10"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.620;0.625;0.680;0.685;1"/>
+  </circle>
+  <path id="e11" d="M866 444 H736" fill="none" stroke="#7ee2a8" stroke-opacity=".45" stroke-width="2"/>
+  <text x="801" y="410" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">private inference</text>
+  <circle class="pkt" r="6" fill="#7ee2a8" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.680;0.740;1" calcMode="linear"><mpath href="#e11"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.680;0.685;0.740;0.745;1"/>
+  </circle>
+  <path id="e12" d="M612 404 V224" fill="none" stroke="#7ee2a8" stroke-opacity=".45" stroke-width="2"/>
+  <text x="624" y="318" class="sans" font-size="16" fill="#c6cee0" text-anchor="start">verdict or refund</text>
+  <circle class="pkt" r="6" fill="#7ee2a8" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.740;0.820;1" calcMode="linear"><mpath href="#e12"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.740;0.745;0.820;0.825;1"/>
+  </circle>
+  <path id="e13" d="M612 464 V522 Q612 534 624 534 H866" fill="none" stroke="#7ee2a8" stroke-opacity=".45" stroke-width="2"/>
+  <text x="800" y="524" class="sans" font-size="16" fill="#c6cee0" text-anchor="middle">audit record</text>
+  <circle class="pkt" r="6" fill="#7ee2a8" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.820;0.900;1" calcMode="linear"><mpath href="#e13"/></animateMotion>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.820;0.825;0.900;0.905;1"/>
+  </circle>
+  <rect x="44" y="104" width="272" height="60" rx="12" fill="#10141e" stroke="#2ec4ff" stroke-opacity=".55"/>
+  <text x="180.0" y="140" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Burner or HaLo card</text>
+  <rect x="44" y="224" width="272" height="60" rx="12" fill="#10141e" stroke="#2ec4ff" stroke-opacity=".55"/>
+  <text x="180.0" y="260" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">ESP32 tap station</text>
+  <rect x="44" y="344" width="272" height="60" rx="12" fill="#10141e" stroke="#2ec4ff" stroke-opacity=".55"/>
+  <text x="180.0" y="380" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Raspberry Pi</text>
+  <rect x="44" y="504" width="272" height="60" rx="12" fill="#10141e" stroke="#2ec4ff" stroke-opacity=".55"/>
+  <text x="180.0" y="540" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">HYP2003 P-256 key</text>
+  <rect x="488" y="164" width="248" height="60" rx="12" fill="#10141e" stroke="#c6cee0" stroke-opacity=".55"/>
+  <text x="612.0" y="200" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Relayer</text>
+  <rect x="488" y="404" width="248" height="60" rx="12" fill="#10141e" stroke="#c6cee0" stroke-opacity=".55"/>
+  <text x="612.0" y="440" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Verifier and container</text>
+  <rect x="866" y="104" width="212" height="60" rx="12" fill="#10141e" stroke="#ff9f1c" stroke-opacity=".55"/>
+  <text x="972.0" y="140" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Contracts</text>
+  <rect x="866" y="224" width="212" height="60" rx="12" fill="#10141e" stroke="#ff9f1c" stroke-opacity=".55"/>
+  <text x="972.0" y="260" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">ENS names and cups</text>
+  <rect x="866" y="404" width="212" height="60" rx="12" fill="#10141e" stroke="#7ee2a8" stroke-opacity=".55"/>
+  <text x="972.0" y="440" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">0G Compute</text>
+  <rect x="866" y="504" width="212" height="60" rx="12" fill="#10141e" stroke="#7ee2a8" stroke-opacity=".55"/>
+  <text x="972.0" y="540" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">0G Storage</text>
+  <rect x="1110" y="164" width="140" height="60" rx="12" fill="#10141e" stroke="#f3f5fa" stroke-opacity=".55"/>
+  <text x="1180.0" y="200" class="sans" font-size="18" font-weight="600" fill="#f3f5fa" text-anchor="middle">Public site</text>
+</svg>
