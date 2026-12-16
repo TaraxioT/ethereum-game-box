@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Quick Draw: the sign reads WAIT, flashes a red decoy word, then flips to DRAW. Seat 1 touches first, 214 ms after the flip, and takes the round.">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1c2333"/>
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .fb { transform-box: fill-box; }
+
+    .wait { animation: wait 6s steps(1, end) infinite; }
+    .decoy { opacity: 0; animation: decoy 6s steps(1, end) infinite; }
+    .draw { opacity: 0; animation: draw 6s steps(1, end) infinite; }
+    .pop { animation: pop 6s ease-out infinite; transform-origin: 50% 50%; }
+    .win { opacity: 0; animation: win 6s ease-out infinite; }
+    .s1 .seatbox { animation: lit 6s steps(1, end) infinite; }
+    @keyframes wait { 0% { opacity: 1; } 28% { opacity: 0; } 38% { opacity: 1; } 55% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes decoy { 0% { opacity: 0; } 28% { opacity: 1; } 38% { opacity: 0; } }
+    @keyframes draw { 0% { opacity: 0; } 55% { opacity: 1; } 96% { opacity: 0; } }
+    @keyframes pop { 0%, 55% { transform: scale(.8); } 60%, 100% { transform: scale(1); } }
+    @keyframes win { 0%, 62% { opacity: 0; } 66%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes lit { 0% { stroke: #2a3245; } 62% { stroke: #2ec4ff; } 96% { stroke: #2a3245; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .wait, .decoy { opacity: 0; }
+      .draw, .win { opacity: 1; }
+      .s1 .seatbox { stroke: #2ec4ff; }
+    }
+  </style>
+  <rect width="640" height="360" rx="22" fill="#07090f"/>
+  <rect width="640" height="360" rx="22" fill="url(#dots)"/>
+  <rect x="1" y="1" width="638" height="358" rx="21" fill="none" stroke="#1c2333"/>
+  <rect x="140" y="56" width="360" height="160" rx="18" fill="#10141e" stroke="#2a3245"/>
+  <rect x="152" y="68" width="336" height="136" rx="10" fill="#0b0e16"/>
+  <text x="320" y="156" class="mono wait" font-size="54" font-weight="700" fill="#7d8aa6" text-anchor="middle">WAIT…</text>
+  <text x="320" y="156" class="mono decoy" font-size="54" font-weight="700" fill="#ff5a6e" text-anchor="middle">DRUM</text>
+  <g class="draw"><g class="pop fb"><text x="320" y="160" class="sans" font-size="72" font-weight="800" fill="#ff9f1c" text-anchor="middle">DRAW</text></g></g>
+  <g class="s1" transform="translate(96 262)">
+    <rect width="132" height="52" rx="12" fill="#10141e" stroke="#2a3245" class="seatbox"/>
+    <rect x="14" y="14" width="30" height="24" rx="5" fill="#ff9f1c" opacity=".85"/>
+    <text x="56" y="32" class="sans" font-size="15" fill="#c6cee0">Seat 1</text>
+  </g>
+  <g class="" transform="translate(412 262)">
+    <rect width="132" height="52" rx="12" fill="#10141e" stroke="#2a3245" class="seatbox"/>
+    <rect x="14" y="14" width="30" height="24" rx="5" fill="#ff9f1c" opacity=".85"/>
+    <text x="56" y="32" class="sans" font-size="15" fill="#c6cee0">Seat 2</text>
+  </g>
+  <text x="244" y="294" class="mono win" font-size="14" fill="#2ec4ff">214 ms after DRAW</text>
+
+</svg>

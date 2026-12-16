@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src=".github/assets/hero.svg" width="100%" alt="A badge tap reaches the Game Box, which signs with its hardware key and settles on Sepolia">
+<img src=".github/assets/hero.svg" width="100%" alt="A Burner card tap reaches the Game Box, which signs with its hardware key and settles on Sepolia">
 
 <h1>
   <img src="deploy/pi/egb.svg" width="44" height="44" alt="Ethereum Game Box logo" align="center">&nbsp;
   Ethereum Game Box
 </h1>
 
-<p><strong>A tabletop console where friends tap NFC wallet badges to play for prizes on Ethereum.</strong></p>
+<p><strong>A tabletop console where friends tap Burner and other HaLo NFC cards to play for prizes on Ethereum.</strong></p>
 
 <p>
   <a href="https://ethereum-game-box.pages.dev/"><b>Try the browser demo</b></a> &nbsp;·&nbsp;
@@ -27,7 +27,7 @@ The browser demo is for verification: it simulates the Box, with nothing on chai
 
 ## A console for a table of friends
 
-The Box is a Raspberry Pi 5 with a touchscreen, speaker, wireless NFC tap stations, and a hardware signing key. Players carry HaLo NFC wallet badges. Nobody at the table needs a wallet app, ETH for gas, or transaction pop-ups.
+The Box is a Raspberry Pi 5 with a touchscreen, speaker, wireless NFC tap stations, and a hardware signing key. Players carry [Burner](https://burner.pro) cards or any other HaLo NFC wallet chip as their badge. Nobody at the table needs a wallet app, ETH for gas, or transaction pop-ups.
 
 1. Tap a badge to receive 100 test USDC, then claim a name such as `alice.gamebox.eth`.
 2. Choose a game. Each player taps to stake.
@@ -66,11 +66,23 @@ sequenceDiagram
 > [!NOTE]
 > If a match remains unsettled, anyone can trigger a refund after one hour.
 
+## Works with every Burner
+
+Any Burner card is a Game Box badge, and so is any other HaLo chip. There is nothing to install on the card and no app to open: tap it on a station and the Box reads it through [libhalo](https://github.com/arx-research/libhalo).
+
+<img src=".github/assets/burner-tap.svg" width="100%" alt="A Burner card taps a station. The Box reads the card's keys, asks the chip for a signed random roll, checks the signature against the card's key, and signs the stake with its own hardware key.">
+
+- **`get_pkeys`** gives the card's public keys. Key 2 is the player's identity, and its address carries their name, such as `alice.gamebox.eth`.
+- **`sign_random`** is how a game rolls dice. The chip signs a fresh random number with key 2, and the Pi accepts it only if the signature recovers to that card's key and the counter matches. Stock Duel picks each round's stat from both players' rolls.
+- The card never signs a spending transaction. The tap is the player's consent, and the Box signs the stake with its P-256 key.
+
+The [chip code](apps/box/src/taps/chip-ops.ts) is about 80 lines.
+
 ## What makes it work
 
 | Technology | What we built with it | Code |
 | --- | --- | --- |
-| **NFC chips** | HaLo badges hold each player's keys. The Pi reads public keys and verifies chip-signed random rolls through libhalo. | [Chip operations](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/apps/box/src/taps/chip-ops.ts#L36-L83) |
+| **Burner and HaLo cards** | Each player's card holds their keys. The Pi reads public keys and verifies chip-signed random rolls through libhalo. | [Chip operations](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/apps/box/src/taps/chip-ops.ts#L36-L83) |
 | **Hardware P-256** | A HYP2003 USB token signs name claims, stakes, and results. Its private key stays in the token. Ethereum checks signatures through `P256VERIFY`. | [Token signing](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/deploy/p256-signer/hyp2003_signer.py#L229-L244) · [Onchain verification](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/contracts/src/box/P256.sol#L15-L25) |
 | **ENSv2** | Box licenses, player names, expiring champion titles, and cups with live standings. A finished cup becomes a trophy name owned by its winner. | [Box names](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/contracts/src/names/GameBoxNames.sol#L145-L175) · [Cup trophies](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/contracts/src/names/Championships.sol#L116-L140) |
 | **0G Compute** | An AI judge reads store match logs through private inference. The verifier checks each turn's enclave signature before accepting its reply. | [Private inference](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/apps/verifier/src/proxy.ts#L63-L106) · [Enclave checks](https://github.com/TaraxioT/ethereum-game-box/blob/980270430130e4dfa2e884d82997b72c821d12c7/apps/verifier/src/tee.ts#L94-L112) |
@@ -84,12 +96,32 @@ Operators stake GBX to activate or extend a Box's ENS license. Expired or inacti
 
 ## The games
 
-| Game | How it plays |
-| --- | --- |
-| [Quick Draw](apps/box/src/games/README.md#quick-draw-quick-draw) | The first tap after "draw" wins. |
-| [Stock Duel](apps/box/src/games/README.md#stock-duel-stock-duel) | A best-of-three card game played with stocks. |
-| [Tap Rush](apps/store/sample/tap-rush/manifest.json) | The most taps in ten seconds wins the pot. A 0G-powered judge counts the Box's recorded taps. |
-| [Rigged game](apps/store/sample/rigged-game/manifest.json) | Deliberately reports inflated scores. The judge compares its claims with the Box's tap log and returns `cannot_judge`, which refunds the stakes. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="apps/box/src/games/README.md#quick-draw-quick-draw"><img src=".github/assets/game-quick-draw.svg" width="100%" alt="Quick Draw: the sign reads WAIT, flashes a red decoy word, then flips to DRAW. Seat 1 touches first and takes the round."></a>
+      <h3>Quick Draw</h3>
+      The first tap after DRAW takes the round. Touch early, or on a red decoy word, and the round goes to the other seat. Best of three.
+    </td>
+    <td width="50%" valign="top">
+      <a href="apps/box/src/games/README.md#stock-duel-stock-duel"><img src=".github/assets/game-stock-duel.svg" width="100%" alt="Stock Duel: Nvidia and Micron cards face off. Both badges' rolls pick the 24-hour move, and Micron's higher number takes the round."></a>
+      <h3>Stock Duel</h3>
+      Each player taps to play a stock card. Both cards' signed rolls pick the stat, and the higher number takes the round. Its numbers come from the stock pools on Robinhood Chain.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="apps/store/sample/tap-rush/manifest.json"><img src=".github/assets/game-tap-rush.svg" width="100%" alt="Tap Rush: four seats tap for ten seconds. Seat 3 has the most taps and takes the pot."></a>
+      <h3>Tap Rush</h3>
+      The most taps in ten seconds takes the pot. A store game: the 0G judge counts the taps in the Box's log, not the game's own report.
+    </td>
+    <td width="50%" valign="top">
+      <a href="apps/store/sample/rigged-game/manifest.json"><img src=".github/assets/game-rigged-game.svg" width="100%" alt="Rigged game: the game claims 31 and 28 taps, the Box's tap log shows 12 and 14. The judge returns cannot_judge and refunds every stake."></a>
+      <h3>Rigged game</h3>
+      A test of the judge. It reports scores the players never tapped, so the judge returns <code>cannot_judge</code> and every stake is refunded.
+    </td>
+  </tr>
+</table>
 
 ## How the pieces connect
 
@@ -98,7 +130,7 @@ Operators stake GBX to activate or extend a Box's ENS license. Expired or inacti
 flowchart TB
     subgraph table[" At the table "]
         direction LR
-        Badge[HaLo NFC badge] --> Station[ESP32 tap station]
+        Badge[Burner or HaLo card] --> Station[ESP32 tap station]
         Station -->|ESP-NOW and USB| Box[Raspberry Pi]
         Key[HYP2003 P-256 token] -->|Signs operations| Box
     end

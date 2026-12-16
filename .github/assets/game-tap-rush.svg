@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tap Rush: four seats tap for ten seconds. Seat 3 has the most taps, 38, and takes the 20 test USDC pot.">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1c2333"/>
+    </pattern>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .fb { transform-box: fill-box; }
+
+    .bar { transform-origin: left center; animation: grow 6s linear infinite; }
+    .count, .pot { opacity: 0; animation: show 6s ease-out infinite; }
+    .clock { stroke-dasharray: 113 113; animation: drain 6s linear infinite; }
+    @keyframes grow { 0% { transform: scaleX(0); } 66%, 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    @keyframes show { 0%, 68% { opacity: 0; } 72%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes drain { 0% { stroke-dashoffset: 0; } 66%, 100% { stroke-dashoffset: 113; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .bar { transform: none; }
+      .count, .pot { opacity: 1; }
+      .clock { stroke-dashoffset: 113; }
+    }
+  </style>
+  <rect width="640" height="360" rx="22" fill="#07090f"/>
+  <rect width="640" height="360" rx="22" fill="url(#dots)"/>
+  <rect x="1" y="1" width="638" height="358" rx="21" fill="none" stroke="#1c2333"/>
+  <circle cx="530" cy="52" r="18" fill="none" stroke="#1c2333" stroke-width="5"/>
+  <circle class="clock" cx="530" cy="52" r="18" fill="none" stroke="#ff9f1c" stroke-width="5" transform="rotate(-90 530 52)"/>
+  <text x="502" y="57" class="mono" font-size="15" fill="#7d8aa6" text-anchor="end">10 s</text>
+  <text x="96" y="108" class="sans" font-size="15" fill="#c6cee0">Seat 1</text>
+  <rect x="170" y="94" width="300" height="18" rx="9" fill="#10141e"/>
+  <rect class="bar fb" x="170" y="94" width="245" height="18" rx="9" fill="#2ec4ff" opacity="0.55"/>
+  <text class="count mono" x="486" y="108" font-size="15" fill="#7d8aa6">31</text>
+  <text x="96" y="154" class="sans" font-size="15" fill="#c6cee0">Seat 2</text>
+  <rect x="170" y="140" width="300" height="18" rx="9" fill="#10141e"/>
+  <rect class="bar fb" x="170" y="140" width="213" height="18" rx="9" fill="#2ec4ff" opacity="0.55"/>
+  <text class="count mono" x="486" y="154" font-size="15" fill="#7d8aa6">27</text>
+  <text x="96" y="200" class="sans" font-size="15" fill="#c6cee0">Seat 3</text>
+  <rect x="170" y="186" width="300" height="18" rx="9" fill="#10141e"/>
+  <rect class="bar fb" x="170" y="186" width="300" height="18" rx="9" fill="#ff9f1c" opacity="1"/>
+  <text class="count mono" x="486" y="200" font-size="15" fill="#ff9f1c">38</text>
+  <text x="96" y="246" class="sans" font-size="15" fill="#c6cee0">Seat 4</text>
+  <rect x="170" y="232" width="300" height="18" rx="9" fill="#10141e"/>
+  <rect class="bar fb" x="170" y="232" width="174" height="18" rx="9" fill="#2ec4ff" opacity="0.55"/>
+  <text class="count mono" x="486" y="246" font-size="15" fill="#7d8aa6">22</text>
+  <text class="pot sans" x="96" y="306" font-size="17" font-weight="700" fill="#ff9f1c">Seat 3 takes the pot: 20 test USDC</text>
+
+</svg>
